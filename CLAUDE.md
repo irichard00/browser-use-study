@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Browser-Use is an async python >= 3.11 library that implements AI browser driver abilities using LLMs + CDP (Chrome DevTools Protocol). The core architecture enables AI agents to autonomously navigate web pages, interact with elements, and complete complex tasks by processing HTML and making LLM-driven decisions.
+Browser-Use is an async python >= 3.11 library that implements AI browser automation using LLMs + CDP (Chrome DevTools Protocol). The core architecture enables AI agents to autonomously navigate web pages, interact with elements, and complete complex tasks by processing HTML and making LLM-driven decisions.
 
 ## High-Level Architecture
 
@@ -83,11 +83,12 @@ We use a thin wrapper around CDP called cdp-use: https://github.com/browser-use/
 ## Keep Examples & Tests Up-To-Date
 
 - Make sure to read relevant examples in the `examples/` directory for context and keep them up-to-date when making changes.
-- Make sure to read the relevant tests in the `tests/` directory (especially `tests/ci/*.py`) and keep them up-to-date as well. 
+- Make sure to read the relevant tests in the `tests/` directory (especially `tests/ci/*.py`) and keep them up-to-date as well.
 - Once test files pass they should be moved into the `tests/ci/` subdirectory, files in that subdirectory are considered the "default set" of tests and are discovered and run by CI automatically on every commit. Make sure any tests specific to an event live in its `tests/ci/test_action_EventNameHere.py` file.
 - Never mock anything in tests, always use real objects!! The **only** exception is the llm, for the llm you can use pytest fixtures and utils in `conftest.py` to set up LLM responses. For testing specific browser scenarios use pytest-httpserver to set up html and responses for each test.
 - Never use real remote URLs in tests (e.g. `https://google.com` or `https://example.com`), instead use pytest-httpserver to set up a test server in a fixture that responds with the html needed for the test (see other `tests/ci` files for examples)
 - Use modern pytest-asyncio best practices: `@pytest.mark.asyncio` decorators are no longer needed on test functions, just use normal async functions for async tests. Use `loop = asyncio.get_event_loop()` inside tests that need it instead of passing `event_loop` as a function argument. No fixture is needed to manually set up the event loop at the top, it's automatically set up by pytest. Fixture functions (even async ones) only need a simple `@pytest.fixture` decorator with no arguments.
+- Test fixtures in `conftest.py` include: `httpserver_listen_address`, `mock_llm`, `httpserver` for setting up test HTML, and various utilities for mocking LLM responses
 
 ## Personality
 
@@ -130,6 +131,9 @@ If that doesn't work, just insert your new modified code as new lines in the fil
 - **Events**: Event definitions in `events.py` files, following the event-driven architecture
 - **Browser Profile**: `browser_use/browser/profile.py` contains all browser launch arguments, display configuration, and extension management
 - **System Prompts**: Agent prompts are in markdown files: `browser_use/agent/system_prompt*.md`
+- **Lazy Loading**: Main `browser_use/__init__.py` uses lazy imports via `__getattr__` to improve startup performance
+- **Examples**: `examples/` directory contains real-world usage patterns organized by category (getting_started, features, models, integrations, use-cases)
+- **Project Workflow**: `.specify/` directory contains project templates and scripts for feature specification and planning workflows
 
 ## Browser Configuration
 
@@ -155,8 +159,26 @@ Connection management lives in `browser_use/mcp/client.py`.
 - **Use descriptive names and docstrings** for actions
 - **Return `ActionResult` with structured content** to help agents reason better
 - **Run pre-commit hooks** before making PRs
+- **Branch Strategy**: Work on feature branches, merge to main via PRs
+- **Commit Messages**: Use descriptive commit messages following conventional commits when possible
 
-## important-instruction-reminders
+## Quick Reference
+
+### Common Issue Fixes
+- **Import errors**: Check lazy loading in `browser_use/__init__.py` - module might not be exposed
+- **CDP errors**: Verify CDP client session management in `browser_use/browser/session.py`
+- **Test failures**: Ensure pytest-httpserver fixtures are used, not real URLs
+- **Type errors**: Run `uv run pyright` to catch issues early
+- **Formatting**: Run `uv run ruff format` and `uv run ruff check --fix`
+
+### Key Files to Understand
+- `browser_use/agent/service.py`: Main agent orchestration logic
+- `browser_use/browser/session.py`: Browser lifecycle and CDP management
+- `browser_use/dom/service.py`: DOM extraction and processing
+- `browser_use/tools/service.py`: Browser action implementations
+- `tests/conftest.py`: Test fixtures and LLM mocking utilities
+
+## Important Instruction Reminders
 Do what has been asked; nothing more, nothing less.
 NEVER create files unless they're absolutely necessary for achieving your goal.
 ALWAYS prefer editing an existing file to creating a new one.
