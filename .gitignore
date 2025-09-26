@@ -20,6 +20,9 @@ venv/
 # Build files
 dist/
 
+# Node.js dependencies
+browser_use/dom_ts/node_modules/
+
 # Data files
 *.gif
 *.txt

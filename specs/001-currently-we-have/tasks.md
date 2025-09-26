@@ -66,22 +66,22 @@ Library structure at `browser_use/dom_ts/`:
 
 ## Phase 3.5: Main Service Implementation
 **Convert core DomService with Chrome API adaptations**
-- [ ] T020 Create src/service.ts with DomService class structure from service.py
-- [ ] T021 Implement _get_targets_for_page method with chrome.tabs and chrome.webNavigation APIs
-- [ ] T022 Implement _get_viewport_ratio method with chrome.scripting.executeScript
-- [ ] T023 Implement _build_enhanced_ax_node method preserving Python logic
-- [ ] T024 Implement is_element_visible_according_to_all_parents method
-- [ ] T025 Implement _get_ax_tree_for_all_frames with chrome.debugger API or ARIA fallback
-- [ ] T026 Implement _get_all_trees method with custom DOM snapshot capture
-- [ ] T027 Implement get_dom_tree method preserving iframe traversal logic
-- [ ] T028 Implement get_serialized_dom_tree method with serializer integration
+- [x] T020 Create src/service.ts with DomService class structure from service.py
+- [x] T021 Implement _get_targets_for_page method with chrome.tabs and chrome.webNavigation APIs
+- [x] T022 Implement _get_viewport_ratio method with chrome.scripting.executeScript
+- [x] T023 Implement _build_enhanced_ax_node method preserving Python logic
+- [x] T024 Implement is_element_visible_according_to_all_parents method
+- [x] T025 Implement _get_ax_tree_for_all_frames with chrome.debugger API or ARIA fallback
+- [x] T026 Implement _get_all_trees method with custom DOM snapshot capture
+- [x] T027 Implement get_dom_tree method preserving iframe traversal logic
+- [x] T028 Implement get_serialized_dom_tree method with serializer integration
 
 ## Phase 3.6: Chrome API Adapters
 **Create helpers for Chrome Extension API integration**
-- [ ] T029 [P] Create src/chrome/domCapture.ts with captureSnapshot function replacing CDP DOMSnapshot
-- [ ] T030 [P] Create src/chrome/accessibilityTree.ts with getAccessibilityTree using chrome.debugger or ARIA
-- [ ] T031 [P] Create src/chrome/frameUtils.ts with frame enumeration and communication helpers
-- [ ] T032 [P] Create src/chrome/contentScript.ts with DOM traversal functions for content script context
+- [x] T029 [P] Create src/chrome/domCapture.ts with captureSnapshot function replacing CDP DOMSnapshot
+- [x] T030 [P] Create src/chrome/accessibilityTree.ts with getAccessibilityTree using chrome.debugger or ARIA
+- [x] T031 [P] Create src/chrome/frameUtils.ts with frame enumeration and communication helpers
+- [x] T032 [P] Create src/chrome/contentScript.ts with DOM traversal functions for content script context
 
 ## Phase 3.7: Testing
 **Create Jest tests for each module**
@@ -96,17 +96,17 @@ Library structure at `browser_use/dom_ts/`:
 
 ## Phase 3.8: Computed Properties and Methods
 **Implement complex methods and getters for EnhancedDOMTreeNode**
-- [ ] T041 Add computed properties (xpath, tag_name, is_actually_scrollable) to EnhancedDOMTreeNode class
-- [ ] T042 Add utility methods (get_all_children_text, llm_representation) to EnhancedDOMTreeNode
-- [ ] T043 Add hash functions (element_hash, parent_branch_hash) to EnhancedDOMTreeNode
+- [x] T041 Add computed properties (xpath, tag_name, is_actually_scrollable) to EnhancedDOMTreeNode class
+- [x] T042 Add utility methods (get_all_children_text, llm_representation) to EnhancedDOMTreeNode
+- [x] T043 Add hash functions (element_hash, parent_branch_hash) to EnhancedDOMTreeNode
 
 ## Phase 3.9: Library Packaging
 **Prepare for distribution**
-- [ ] T044 Update src/index.ts with all public exports (classes, interfaces, functions, constants)
-- [ ] T045 [P] Generate TypeScript declaration files (.d.ts) with build script
-- [ ] T046 [P] Create README.md with integration instructions for Chrome extensions
-- [ ] T047 [P] Add example integration code in examples/chrome-extension-integration.ts
-- [ ] T048 Configure package.json for NPM publishing or local linking
+- [x] T044 Update src/index.ts with all public exports (classes, interfaces, functions, constants)
+- [x] T045 [P] Generate TypeScript declaration files (.d.ts) with build script
+- [x] T046 [P] Create README.md with integration instructions for Chrome extensions
+- [x] T047 [P] Add example integration code in examples/chrome-extension-integration.ts
+- [x] T048 Configure package.json for NPM publishing or local linking
 
 ## Phase 3.10: Validation and Polish
 **Ensure compatibility with Python version**
